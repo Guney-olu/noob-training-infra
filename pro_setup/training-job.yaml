@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mnist-training-job-pytorch
+spec:
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      containers:
+      - name: training-container-pytorch
+        image: us-central1-docker.pkg.dev/your-project-id/ml-images/mnist-trainer-pytorch:v1 
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+      tolerations:
+      - key: "nvidia.com/gpu"
+        operator: "Exists"
+        effect: "NoSchedule"
+      restartPolicy: Never
+  backoffLimit: 1
